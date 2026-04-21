@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Car Rental - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="logo">ELITE<span>RENTALS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html">Cars</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <button id="nav-logout" class="btn btn-outline">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container main-content dashboard-content">
+        <h2 class="section-title">Welcome, <span id="userNameDisplay">User</span></h2>
+        
+        <div class="dashboard-stats" id="adminStats" style="display: none;">
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <p id="statTotalBookings">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Available Cars</h3>
+                <p id="statAvailableCars">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <p id="statTotalRevenue">₹0</p>
+            </div>
+        </div>
+
+        <div class="bookings-history">
+            <h3>Your Bookings</h3>
+            <div class="table-responsive">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>Car</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Total Price</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <!-- Bookings injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+</html>

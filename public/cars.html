@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Car Rental - Our Fleet</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="logo">ELITE<span>RENTALS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html" class="active">Cars</a>
+            <a href="dashboard.html" id="nav-dashboard" style="display: none;">Dashboard</a>
+            <a href="login.html" class="btn btn-primary" id="nav-login">Login / Register</a>
+            <button id="nav-logout" class="btn btn-outline" style="display: none;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <h2 class="section-title">Available Fleet</h2>
+        <div id="carsGrid" class="cars-grid">
+            <!-- Cars will be injected here via JS -->
+            <div class="loading">Loading fleet...</div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadCars);
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Car Rental - Payment</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="logo">ELITE<span>RENTALS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html">Cars</a>
+            <a href="dashboard.html" id="nav-dashboard">Dashboard</a>
+            <button id="nav-logout" class="btn btn-outline">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="payment-container glass-card">
+            <h2 class="section-title">Secure Payment</h2>
+            
+            <div class="payment-amount">
+                <p>Amount Due</p>
+                <h3 id="paymentAmount">₹0</h3>
+            </div>
+
+            <form id="paymentForm" class="payment-form">
+                <input type="hidden" id="payBookingId">
+                
+                <div class="form-group">
+                    <label>Select Payment Method</label>
+                    <div class="payment-methods">
+                        <label class="radio-card">
+                            <input type="radio" name="paymentMethod" value="Card" checked>
+                            <span class="card-content">💳 Credit/Debit Card</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="paymentMethod" value="UPI">
+                            <span class="card-content">📱 UPI</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="paymentMethod" value="Cash">
+                            <span class="card-content">💵 Cash</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="cardDetails" class="payment-details active-details">
+                    <div class="form-group">
+                        <input type="text" placeholder="Card Number (Dummy)" class="dummy-input">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="MM/YY" class="dummy-input">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" placeholder="CVV" class="dummy-input">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full glow-effect">Pay Now</button>
+                <p id="paymentError" class="error-msg"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content glass-card text-center">
+            <div class="success-icon">✅</div>
+            <h2>Payment Successful!</h2>
+            <p>Your booking is confirmed.</p>
+            <a href="dashboard.html" class="btn btn-primary mt-4">Go to Dashboard</a>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/booking.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initPaymentPage);
+    </script>
+</body>
+</html>

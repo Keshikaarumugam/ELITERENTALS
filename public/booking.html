@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Car Rental - Book Car</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="logo">ELITE<span>RENTALS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cars.html">Cars</a>
+            <a href="dashboard.html" id="nav-dashboard">Dashboard</a>
+            <button id="nav-logout" class="btn btn-outline">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="booking-container glass-card">
+            <h2 class="section-title">Complete Your Booking</h2>
+            
+            <div id="selectedCarDetails" class="selected-car-info">
+                <!-- Car info injected here -->
+            </div>
+
+            <form id="bookingForm" class="booking-form">
+                <input type="hidden" id="carId">
+                <input type="hidden" id="pricePerDay">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" id="endDate" required>
+                    </div>
+                </div>
+
+                <div class="price-summary">
+                    <h3>Summary</h3>
+                    <div class="summary-row">
+                        <span>Duration:</span>
+                        <span id="durationDays">0 Days</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Price:</span>
+                        <span id="totalPrice">₹0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full glow-effect" id="proceedPaymentBtn" disabled>Proceed to Payment</button>
+                <p id="bookingError" class="error-msg"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/booking.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initBookingPage);
+    </script>
+</body>
+</html>
